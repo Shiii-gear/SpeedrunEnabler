@@ -80,4 +80,4 @@ If you want to simply display the timer to the player, you can use the provided 
 ## Speedrun tools compatibility
 
 - [LiveSplit](https://livesplit.org/): Fully supported via TCP Server. Sending commands on port `16834` (default LiveSplit port) (https://livesplit.org/)
-- LogFile: It will create a log file in the root of your project that can be read by tools like WSplit
+- LogFile: It will create a log file in the root of your project that can be read by other tools.
