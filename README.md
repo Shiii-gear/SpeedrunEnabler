@@ -44,6 +44,7 @@ public class GameManager : MonoBehaviour
     void StartGame()
     {
         // Start the internal timer and send the start command to LiveSplit
+        SpeedrunEnabler.SetSpeedrunTimer(0);
         SpeedrunEnabler.StartOrResumeSpeedrunTimer();
         SpeedrunEnabler.SendCommand("start");
     }
@@ -54,10 +55,17 @@ public class GameManager : MonoBehaviour
         SpeedrunEnabler.SendCommand("split");
     }
 
-    void OnSceneLoading()
+    async void LoadNextLevelAsync(string sceneName)
     {
-        // Pause the timer so loading times aren't counted
+        // Pause the timer so loading times aren't counted (IGT pauses)
         SpeedrunEnabler.PauseSpeedrunTimer();
+
+        // Start loading the scene asynchronously
+        AsyncOperation asyncLoad = SceneManager.LoadSceneAsync(sceneName);
+        while (!asyncLoad.isDone) await Task.Yield();
+
+        // Resume the timer once the new scene is ready
+        SpeedrunEnabler.StartOrResumeSpeedrunTimer();
     }
 }
 ```
