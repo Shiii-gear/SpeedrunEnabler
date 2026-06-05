@@ -2,9 +2,16 @@ using UnityEngine;
 
 namespace SpeedrunEnabler.Runtime
 {
-    [CreateAssetMenu(fileName = "SpeedrunEnablerSettings", menuName = "Scriptable Objects/SpeedrunEnablerSettings")]
     public class SpeedrunEnablerSettings : ScriptableObject
     {
-        public bool UseCustomGameTime = false;
+        public bool UseCustomGameTime = true;
+
+        [Header("LiveSplit integration")]
+        public bool UseLiveSplit = true;
+        public string LiveSplitIP = "127.0.0.1";
+        public int LiveSplitPort = 16834;
+
+        [Header("LogFile integration")]
+        public bool UseLogFile = true;
     }
 }

@@ -1,8 +1,4 @@
-using System;
 using System.Collections.Generic;
-using System.Net.Sockets;
-using System.Text;
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.LowLevel;
 
@@ -13,7 +9,7 @@ namespace SpeedrunEnabler.Runtime
         private static bool _isInitialized = false;
         private static SpeedrunEnablerSettings settings;
 
-        public static float InternalGameTime { get; private set; }
+        public static double InternalGameTime { get; private set; }
         private static bool _isGameRunning = true;
 
         private static List<ISpeedrunPlatform> _platforms = new List<ISpeedrunPlatform>();
@@ -70,11 +66,14 @@ namespace SpeedrunEnabler.Runtime
             }
 
             _platforms = new List<ISpeedrunPlatform>();
-            _platforms.Add(new LiveSplitPlatform());
+            if (settings.UseLiveSplit) _platforms.Add(new LiveSplitPlatform());
+            if (settings.UseLogFile) _platforms.Add(new LogFilePlatform());
 
             if (settings.UseCustomGameTime) InjectIntoPlayerLoop();
 
             foreach (ISpeedrunPlatform platform in _platforms) platform.Initialize(settings);
+
+            Application.quitting += () => { foreach (ISpeedrunPlatform platform in _platforms) platform.Shutdown(); };
         }
         private static void InjectIntoPlayerLoop()
         {
@@ -105,8 +104,6 @@ namespace SpeedrunEnabler.Runtime
             if (!_isGameRunning) return;
 
             InternalGameTime += Time.unscaledDeltaTime;
-
-            // Attention, appel à chaque frame innonde le réseau, à optimiser si besoin
             foreach (ISpeedrunPlatform platform in _platforms) platform.SyncIngameTime(InternalGameTime);
         }
     }

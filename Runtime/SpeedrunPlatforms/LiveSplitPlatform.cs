@@ -8,11 +8,17 @@ namespace SpeedrunEnabler.Runtime
 {
     public class LiveSplitPlatform : ISpeedrunPlatform
     {
+        private SpeedrunEnablerSettings _settings;
+
         private TcpClient _client;
         private NetworkStream _stream;
 
+        private const float minimumSyncInterval = 0.066f;
+        private float _lastSyncRealTime = 0f;
+
         public void Initialize(SpeedrunEnablerSettings settings)
         {
+            _settings = settings;
             _ = HandleConnectionAsync();
         }
         public void Shutdown()
@@ -37,8 +43,11 @@ namespace SpeedrunEnabler.Runtime
             }
         }
 
-        public void SyncIngameTime(float gameTime)
+        public void SyncIngameTime(double gameTime)
         {
+            if (Time.unscaledTime - _lastSyncRealTime < minimumSyncInterval) return;
+            _lastSyncRealTime = Time.unscaledTime;
+
             System.TimeSpan timeSpan = System.TimeSpan.FromSeconds(gameTime);
             string formattedTime = timeSpan.ToString(@"hh\:mm\:ss\.fff");
 
@@ -56,7 +65,7 @@ namespace SpeedrunEnabler.Runtime
                     {
                         _client = new TcpClient();
 
-                        await _client.ConnectAsync("localhost", 16834);
+                        await _client.ConnectAsync(_settings.LiveSplitIP, _settings.LiveSplitPort);
                         _stream = _client.GetStream();
 
                         Debug.Log("SpeedrunEnabler : Connecté à LiveSplit Server !");
@@ -70,7 +79,7 @@ namespace SpeedrunEnabler.Runtime
                     }
                 }
 
-                await Task.Delay(5000);
+                await Task.Delay(5000); // 5s between connection attempts
             }
         }
     }

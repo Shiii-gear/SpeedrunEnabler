@@ -2,7 +2,6 @@ using UnityEngine;
 
 namespace SpeedrunEnabler.Runtime
 {
-    [CreateAssetMenu(fileName = "SpeedrunEnablerCommands", menuName = "Scriptable Objects/SpeedrunEnablerCommands")]
     public class SpeedrunEnablerCommands : ScriptableObject
     {
         public void SendCommand(string command)

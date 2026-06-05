@@ -12,4 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e6183d6d428e6e4cbe15d8f4ce4fdf7, type: 3}
   m_Name: SpeedrunEnablerSettings
   m_EditorClassIdentifier: SpeedrunEnabler.Runtime::SpeedrunEnabler.Runtime.SpeedrunEnablerSettings
-  UseCustomGameTime: 0
+  UseCustomGameTime: 1
+  UseLiveSplit: 1
+  LiveSplitIP: 127.0.0.1
+  LiveSplitPort: 16834
+  UseLogFile: 1

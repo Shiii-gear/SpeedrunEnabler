@@ -1,3 +1,16 @@
 {
-	"name": "SpeedrunEnabler.Editor"
+    "name": "SpeedrunEnabler.Editor",
+    "rootNamespace": "SpeedrunEnabler.Editor",
+    "references": [
+        "GUID:622cf59674d03cb40ac49eb637949db5"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
 }
