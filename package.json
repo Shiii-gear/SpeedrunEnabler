@@ -1,0 +1,15 @@
+{
+  "name": "com.shiiigear.speedrunenabler",
+  "version": "1.0.0",
+  "displayName": "Speedrun Enabler",
+  "description": "A plug-and-play autosplitter and IGT tool for Unity, compatible with LiveSplit.",
+  "unity": "6000.3",
+  "author": {
+    "name": "Lucas FERNANDEZ"
+  },
+  "keywords": [
+    "speedrun",
+    "autosplitter",
+    "livesplit"
+  ]
+}
